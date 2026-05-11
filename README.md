@@ -26,7 +26,7 @@ Each tool is a **multi-step agent** — not a single LLM call. Every step is ren
 
 ## Architecture
 
-![High-level architecture](docs/architecture.svg)
+![High-level architecture](docs/architecture.png)
 
 - **Model:** `mistralai/Mistral-7B-Instruct-v0.2` — open-source, no vendor lock-in
 - **Serving:** vLLM 0.6+ on the official `rocm/vllm` Docker image

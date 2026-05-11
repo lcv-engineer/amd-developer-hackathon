@@ -1,0 +1,26 @@
+# Secrets - never commit
+.streamlit/secrets.toml
+.env
+*.pem
+*.key
+.streamlit/cache
+
+# Claude Code local config (editor-specific, not for public repos)
+.claude 
+
+# python
+__pycache__/
+*.pyv
+*.pyo 
+*.pyd
+venv/
+.venv
+env/
+.python-version
+
+# os/editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
