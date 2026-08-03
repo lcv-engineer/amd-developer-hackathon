@@ -103,6 +103,8 @@ amd-developer-hackathon/
 │   ├── components/         # sidebar, agent step tracker, badges
 │   └── styles/             # injected CSS
 ├── routing/                # Free-text → intent classification + form pre-fill
+├── scripts/
+│   └── smoke_endpoint.py   # Run every agent against a live endpoint
 ├── tests/                  # Import smoke tests, parsing, provider routing
 ├── docs/
 │   └── architecture.png
@@ -119,10 +121,25 @@ pytest
 ```
 
 The suite is deliberately small and fast — no network, no API keys required. It
-covers the two things that break silently: every page module still importing
-(a renamed file only surfaces when a user clicks that nav item), and the
-provider toggle actually reaching the open-source path rather than the OpenAI
-fallback.
+covers the things that break silently: every page module still importing (a
+renamed file only surfaces when a user clicks that nav item), the provider
+toggle actually reaching the open-source path rather than the OpenAI fallback,
+and every agent's step wiring end-to-end with the model call stubbed.
+
+### Checking a live endpoint
+
+Tests stub the model out. To verify the real thing — including whether
+Mistral 7B actually honours the "output ONLY valid JSON" prompts — run every
+agent against whatever is configured in `secrets.toml`:
+
+```bash
+python scripts/smoke_endpoint.py
+python scripts/smoke_endpoint.py --only meeting,contract
+python scripts/smoke_endpoint.py --verbose      # dump raw model replies
+```
+
+It reports per-agent latency and flags any agent whose structured output came
+back empty. Exit code is non-zero if anything needs attention.
 
 ---
 
