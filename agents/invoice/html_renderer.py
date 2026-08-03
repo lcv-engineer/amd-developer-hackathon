@@ -25,8 +25,8 @@ def build_invoice_html(d: dict) -> str:
         f"<div><div style='color:white; font-weight:700;'>Total Due</div><div style='color:#94a3b8; font-size:0.72rem;'>Due by {d['due_date']}</div></div>"
         f"<div style='color:#60a5fa; font-weight:800; font-size:1.2rem;'>{_money(d['total'], cur)}</div></div></div></div>")
 
-    footer = f"<div style='border-top:1px solid F1F5F9_1; padding-top:14px; font-size:0.78rem; color:#94a3b8; text-align:center;'>Thank you for your business. Please reference invoice #{d['invoice_number']} in your payment.</div>"
+    footer = f"<div style='border-top:1px solid #F1F5F9; padding-top:14px; font-size:0.78rem; color:#94a3b8; text-align:center;'>Thank you for your business. Please reference invoice #{d['invoice_number']} in your payment.</div>"
 
-    return (f"<div style='background:white; border:1px solid E2E8F0_1; border-radius:14px;"
+    return (f"<div style='background:white; border:1px solid #E2E8F0; border-radius:14px;"
             f"padding:44px 48px; font-family:Inter,sans-serif; max-width:780px;'>"
             f"{header_html}{table_header}{grand_total_box}{notes_html}{footer}</div>")

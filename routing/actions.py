@@ -1,10 +1,5 @@
 import streamlit as st
-from routing.intent import TONE_MAP
 
-
-# Maps tone hints Claude might return → our exact selectbox option strings
-# (re-exported from intent for backward compatibility)
-_ = TONE_MAP  # imported to confirm it exists
 
 # Chip labels → the text that gets injected into the input when clicked
 QUICK_CHIPS = {

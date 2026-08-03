@@ -6,16 +6,16 @@ def render_model_badge():
     is_hf = st.session_state.get("provider", PROVIDERS[0]) == PROVIDERS[0]
     if is_hf:
         label = "Mistral 7B &nbsp;·&nbsp; Open-source &nbsp;·&nbsp; AMD-ready (ROCm)"
-        color = "F97316_1"
+        color = "#F97316"
         bg    = "rgba(249,115,22,0.1)"
         border= "rgba(249,115,22,0.3)"
-        dot   = "F97316_1"
+        dot   = "#F97316"
     else:
         label = "GPT-4o Mini &nbsp;·&nbsp; OpenAI"
-        color = "60A5FA_1"
+        color = "#60A5FA"
         bg    = "rgba(96,165,250,0.08)"
         border= "rgba(96,165,250,0.25)"
-        dot   = "60A5FA_1"
+        dot   = "#60A5FA"
     st.markdown(
         f"<div style='display:inline-flex;align-items:center;gap:7px;"
         f"background:{bg};border:1px solid {border};border-radius:20px;"
@@ -38,11 +38,11 @@ def render_stack_ribbon() -> None:
     """
     chips = [
         ("🧠", "Agentic workflow",
-         "Multi-step plan → reason → act loop", "1D4ED8_1", "DBEAFE_1"),
+         "Multi-step plan → reason → act loop", "#1D4ED8", "#DBEAFE"),
         ("🔓", "Open-source model",
-         "Mistral 7B (no vendor lock-in)",      "15803D_1", "DCFCE7_1"),
+         "Mistral 7B (no vendor lock-in)",      "#15803D", "#DCFCE7"),
         ("⬡",  "AMD-ready architecture",
-         "Drop-in vLLM endpoint on ROCm / MI300X", "C2410C_1", "FFEDD5_1"),
+         "Drop-in vLLM endpoint on ROCm / MI300X", "#C2410C", "#FFEDD5"),
     ]
     html = "<div style='display:flex; gap:10px; flex-wrap:wrap; margin:4px 0 14px 0;'>"
     for icon_char, label, sub, fg, bg in chips:

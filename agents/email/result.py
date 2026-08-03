@@ -13,8 +13,8 @@ def render_email_result(raw_output: str):
 
     if parsed["subject"]:
         st.markdown(
-            f"<div style='background:#eff6ff; border:1px solid BFDBFE_1; "
-            f"border-left:4px solid 1D4ED8_1; border-radius:7px; "
+            f"<div style='background:#eff6ff; border:1px solid #BFDBFE; "
+            f"border-left:4px solid #1D4ED8; border-radius:7px; "
             f"padding:10px 16px; margin-bottom:10px;'>"
             f"<span style='font-size:0.7rem; font-weight:700; color:#1d4ed8; "
             f"text-transform:uppercase; letter-spacing:0.07em;'>Subject</span><br>"

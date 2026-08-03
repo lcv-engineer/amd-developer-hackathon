@@ -30,7 +30,7 @@ def _render_provider():
     # AMD ecosystem label — always visible
     st.markdown(
         "<div style='"
-        "background:#1e293b; border:1px solid 334155_1; border-radius:8px;"
+        "background:#1e293b; border:1px solid #334155; border-radius:8px;"
         "padding:10px 12px; margin-top:14px;'>"
         "<div style='font-size:0.72rem; font-weight:700; color:#f97316;"
         "text-transform:uppercase; letter-spacing:0.07em; margin-bottom:4px;'>"

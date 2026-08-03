@@ -65,9 +65,9 @@ def contract_page():
             high = sum(1 for r in risks if isinstance(r, dict) and r.get("risk") == "high")
             med  = sum(1 for r in risks if isinstance(r, dict) and r.get("risk") == "medium")
             if risks:
-                badge_color = "DC2626_1" if high else "D97706_1"
-                badge_bg    = "FEF2F2_1" if high else "FFFBEB_1"
-                badge_border= "FCA5A5_1" if high else "FCD34D_1"
+                badge_color = "#DC2626" if high else "#D97706"
+                badge_bg    = "#FEF2F2" if high else "#FFFBEB"
+                badge_border= "#FCA5A5" if high else "#FCD34D"
                 st.markdown(
                     f"<div style='background:{badge_bg}; border:1px solid {badge_border}; "
                     f"border-radius:9px; padding:10px 16px; margin-bottom:12px; "
@@ -82,7 +82,7 @@ def contract_page():
                                use_container_width=True)
         else:
             st.markdown(
-                "<div style='height:340px; background:#f8fafc; border:1px dashed CBD5E1_1; "
+                "<div style='height:340px; background:#f8fafc; border:1px dashed #CBD5E1; "
                 "border-radius:10px; display:flex; align-items:center; justify-content:center; "
                 "color:#94a3b8; font-size:0.9rem;'>Your contract review will appear here</div>",
                 unsafe_allow_html=True,

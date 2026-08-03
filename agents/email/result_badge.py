@@ -12,11 +12,11 @@ def render_analysis_badge(analysis: dict):
     confidence = analysis.get("confidence", "").lower()
     key_points = analysis.get("key_points", [])
 
-    urgency_color = {"high": "DC2626_1", "medium": "D97706_1", "low": "16A34A_1"}.get(urgency, "64748B_1")
-    urgency_bg    = {"high": "FEF2F2_1", "medium": "FFFBEB_1", "low": "F0FDF4_1"}.get(urgency, "F8FAFC_1")
+    urgency_color = {"high": "#DC2626", "medium": "#D97706", "low": "#16A34A"}.get(urgency, "#64748B")
+    urgency_bg    = {"high": "#FEF2F2", "medium": "#FFFBEB", "low": "#F0FDF4"}.get(urgency, "#F8FAFC")
 
-    conf_color = {"high": "15803D_1", "medium": "B45309_1", "low": "DC2626_1"}.get(confidence, "64748B_1")
-    conf_bg    = {"high": "DCFCE7_1", "medium": "FEF9C3_1", "low": "FEE2E2_1"}.get(confidence, "F1F5F9_1")
+    conf_color = {"high": "#15803D", "medium": "#B45309", "low": "#DC2626"}.get(confidence, "#64748B")
+    conf_bg    = {"high": "#DCFCE7", "medium": "#FEF9C3", "low": "#FEE2E2"}.get(confidence, "#F1F5F9")
 
     kp_chips = "".join(
         f"<span style='background:#e0e7ff; color:#3730a3; font-size:0.72rem; "
@@ -35,7 +35,7 @@ def render_analysis_badge(analysis: dict):
 
     st.markdown(
         f"""
-        <div style="background:#f8fafc; border:1px solid E2E8F0_1; border-radius:10px;
+        <div style="background:#f8fafc; border:1px solid #E2E8F0; border-radius:10px;
                     padding:14px 18px; margin-bottom:12px;">
             <div style="font-size:0.68rem; font-weight:700; color:#64748b;
                         text-transform:uppercase; letter-spacing:0.09em; margin-bottom:8px;">

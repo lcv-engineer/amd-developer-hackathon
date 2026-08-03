@@ -15,9 +15,9 @@ def render_po_dup_email(r: dict):
 
     if match_status != "no_po":
         ms_styles = {
-            "match":    ("16A34A_1", "F0FDF4_1", "86EFAC_1", "✓ PO MATCH"),
-            "partial":  ("D97706_1", "FFFBEB_1", "FCD34D_1", "⚠️ PARTIAL MATCH"),
-            "mismatch": ("DC2626_1", "FEF2F2_1", "FCA5A5_1", "✗ PO MISMATCH"),
+            "match":    ("#16A34A", "#F0FDF4", "#86EFAC", "✓ PO MATCH"),
+            "partial":  ("#D97706", "#FFFBEB", "#FCD34D", "⚠️ PARTIAL MATCH"),
+            "mismatch": ("#DC2626", "#FEF2F2", "#FCA5A5", "✗ PO MISMATCH"),
         }
         mfg, _, _, mlabel = ms_styles.get(match_status, ms_styles["partial"])
         with st.expander(f"🔍 PO Matching — {mlabel}", expanded=match_status != "match"):
@@ -26,7 +26,7 @@ def render_po_dup_email(r: dict):
                     if not isinstance(m, dict):
                         continue
                     sev   = m.get("severity", "medium")
-                    sfg   = {"high": "DC2626_1", "medium": "D97706_1", "low": "16A34A_1"}.get(sev, "64748B_1")
+                    sfg   = {"high": "#DC2626", "medium": "#D97706", "low": "#16A34A"}.get(sev, "#64748B")
                     st.markdown(
                         f"<div style='padding:8px 12px; background:#f8fafc; border-left:3px solid {sfg}; "
                         f"border-radius:0 6px 6px 0; margin-bottom:6px; font-size:0.82rem;'>"
@@ -43,9 +43,9 @@ def render_po_dup_email(r: dict):
                 )
 
     dup_styles = {
-        "none": ("16A34A_1", "✓ No duplicate found"),
-        "low":  ("D97706_1", "⚠️ Low duplicate risk"),
-        "high": ("DC2626_1", "🚫 High duplicate risk"),
+        "none": ("#16A34A", "✓ No duplicate found"),
+        "low":  ("#D97706", "⚠️ Low duplicate risk"),
+        "high": ("#DC2626", "🚫 High duplicate risk"),
     }
     dfg, dlabel = dup_styles.get(dup_risk, dup_styles["none"])
     with st.expander(f"🔁 Duplicate Check — {dlabel}", expanded=dup_risk == "high"):

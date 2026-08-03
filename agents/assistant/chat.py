@@ -60,7 +60,6 @@ def render_chat_thread():
         response = result.get("response", "")
         is_clarify = result.get("confidence") == "low"
 
-        inner_class = "clarify-card" if is_clarify else ""
         icon = "🤔" if is_clarify else "💬"
 
         st.markdown(

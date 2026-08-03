@@ -45,7 +45,7 @@ def apar_page():
             render_apar_results(st.session_state["ap_result"])
         else:
             st.markdown(
-                "<div style='height:420px; background:#f8fafc; border:1px dashed CBD5E1_1; "
+                "<div style='height:420px; background:#f8fafc; border:1px dashed #CBD5E1; "
                 "border-radius:10px; display:flex; flex-direction:column; align-items:center; "
                 "justify-content:center; gap:10px; color:#94a3b8; font-size:0.9rem; text-align:center;'>"
                 "<div style='font-size:2rem;'>💰</div>"

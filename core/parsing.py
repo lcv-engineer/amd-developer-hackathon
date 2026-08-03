@@ -36,3 +36,15 @@ def extract_json(raw: str, default=None):
         return empty
 
     return parsed if isinstance(parsed, type(default)) else empty
+
+
+def first_line(text: str, limit: int) -> str:
+    """
+    First non-empty line of a response, truncated to `limit` characters.
+
+    Several agents ask for a single KEY=value line and then read line one.
+    Indexing straight into splitlines() raises IndexError when the model
+    returns nothing at all, which is exactly when we least want a crash.
+    """
+    lines = (text or "").strip().splitlines()
+    return lines[0].strip()[:limit] if lines else ""

@@ -2,7 +2,7 @@
 
 import pytest
 
-from core.parsing import extract_json
+from core.parsing import extract_json, first_line
 
 
 def test_plain_object():
@@ -56,3 +56,18 @@ def test_returns_a_fresh_container_each_call():
 def test_rejects_unsupported_default():
     with pytest.raises(TypeError):
         extract_json('{"a": 1}', "string default")
+
+
+def test_first_line_takes_line_one_and_truncates():
+    assert first_line("TYPE=request; URGENCY=high\nignored", 12) == "TYPE=request"
+
+
+def test_first_line_strips_surrounding_whitespace():
+    assert first_line("\n\n  hello  \nworld", 80) == "hello"
+
+
+def test_first_line_survives_empty_response():
+    """Indexing splitlines()[0] used to raise IndexError here."""
+    assert first_line("", 80) == ""
+    assert first_line("   \n  ", 80) == ""
+    assert first_line(None, 80) == ""

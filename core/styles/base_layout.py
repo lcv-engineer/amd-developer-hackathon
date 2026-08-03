@@ -9,11 +9,11 @@ CSS_LAYOUT = """
 
         /* ── Sidebar ── */
         [data-testid="stSidebar"] {
-            background: 0F172A_1;
-            border-right: 1px solid 1E293B_1;
+            background: #0F172A;
+            border-right: 1px solid #1E293B;
         }
         [data-testid="stSidebar"] * {
-            color: CBD5E1_1 !important;
+            color: #CBD5E1 !important;
         }
         [data-testid="stSidebar"] .stRadio label {
             font-size: 0.95rem;
@@ -23,7 +23,7 @@ CSS_LAYOUT = """
 
         /* ── Hero banner ── */
         .hero {
-            background: linear-gradient(135deg, 1E3A5F_1 0%, 0F172A_1 100%);
+            background: linear-gradient(135deg, #1E3A5F 0%, #0F172A 100%);
             border-radius: 16px;
             padding: 48px 40px;
             margin-bottom: 32px;
@@ -37,7 +37,7 @@ CSS_LAYOUT = """
         }
         .hero p {
             font-size: 1.1rem;
-            color: 94A3B8_1;
+            color: #94A3B8;
             margin: 0;
             max-width: 600px;
             line-height: 1.6;
@@ -45,8 +45,8 @@ CSS_LAYOUT = """
 
         /* ── Feature cards ── */
         .card {
-            background: FFFFFF_1;
-            border: 1px solid E2E8F0_1;
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
             border-radius: 12px;
             padding: 28px 24px;
             height: 100%;
@@ -54,39 +54,39 @@ CSS_LAYOUT = """
         }
         .card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
         .card .icon { font-size: 2rem; margin-bottom: 12px; }
-        .card h3 { font-size: 1.1rem; font-weight: 600; margin: 0 0 8px 0; color: 0F172A_1; }
-        .card p  { font-size: 0.9rem; color: 64748B_1; margin: 0; line-height: 1.5; }
+        .card h3 { font-size: 1.1rem; font-weight: 600; margin: 0 0 8px 0; color: #0F172A; }
+        .card p  { font-size: 0.9rem; color: #64748B; margin: 0; line-height: 1.5; }
 
         /* ── Stat tiles ── */
         .stat-row { display: flex; gap: 16px; margin-bottom: 32px; flex-wrap: wrap; }
         .stat {
             flex: 1;
             min-width: 140px;
-            background: F8FAFC_1;
-            border: 1px solid E2E8F0_1;
+            background: #F8FAFC;
+            border: 1px solid #E2E8F0;
             border-radius: 10px;
             padding: 20px;
             text-align: center;
         }
-        .stat .value { font-size: 1.8rem; font-weight: 700; color: 0F172A_1; }
-        .stat .label { font-size: 0.8rem; color: 64748B_1; margin-top: 4px; text-transform: uppercase; letter-spacing: 0.05em; }
+        .stat .value { font-size: 1.8rem; font-weight: 700; color: #0F172A; }
+        .stat .label { font-size: 0.8rem; color: #64748B; margin-top: 4px; text-transform: uppercase; letter-spacing: 0.05em; }
 
         /* ── Section headings ── */
         .section-title {
             font-size: 1.5rem;
             font-weight: 700;
-            color: 0F172A_1;
+            color: #0F172A;
             margin: 0 0 4px 0;
         }
         .section-sub {
             font-size: 0.95rem;
-            color: 64748B_1;
+            color: #64748B;
             margin: 0 0 28px 0;
         }
 
         /* ── Divider ── */
-        .divider { border: none; border-top: 1px solid E2E8F0_1; margin: 24px 0; }
+        .divider { border: none; border-top: 1px solid #E2E8F0; margin: 24px 0; }
 
         /* ── Output box ── */
-        .output-box { background:#f8fafc; border:1px solid E2E8F0_1; border-radius:10px; padding:20px; font-family:monospace; font-size:0.88rem; color:#1e293b; white-space:pre-wrap; line-height:1.7; }
+        .output-box { background:#f8fafc; border:1px solid #E2E8F0; border-radius:10px; padding:20px; font-family:monospace; font-size:0.88rem; color:#1e293b; white-space:pre-wrap; line-height:1.7; }
 """

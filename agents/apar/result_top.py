@@ -14,9 +14,9 @@ def render_decision_banner(r: dict):
     line_items = r.get("line_items", [])
 
     dec_styles = {
-        "APPROVE":  ("16A34A_1", "F0FDF4_1", "86EFAC_1", "✅ AUTO-APPROVED"),
-        "ESCALATE": ("D97706_1", "FFFBEB_1", "FCD34D_1", "⚠️ ESCALATE TO MANAGER"),
-        "HOLD":     ("DC2626_1", "FEF2F2_1", "FCA5A5_1", "🚫 ON HOLD — REVIEW REQUIRED"),
+        "APPROVE":  ("#16A34A", "#F0FDF4", "#86EFAC", "✅ AUTO-APPROVED"),
+        "ESCALATE": ("#D97706", "#FFFBEB", "#FCD34D", "⚠️ ESCALATE TO MANAGER"),
+        "HOLD":     ("#DC2626", "#FEF2F2", "#FCA5A5", "🚫 ON HOLD — REVIEW REQUIRED"),
     }
     fg, bg, border, label = dec_styles.get(decision, dec_styles["ESCALATE"])
     st.markdown(
@@ -33,13 +33,13 @@ def render_decision_banner(r: dict):
     saved_min = _APAR_MANUAL_MINUTES
     st.markdown(
         f"<div style='display:flex; gap:12px; margin-bottom:16px; flex-wrap:wrap;'>"
-        f"<div style='background:#f0fdf4; border:1px solid 86EFAC_1; border-radius:8px; "
+        f"<div style='background:#f0fdf4; border:1px solid #86EFAC; border-radius:8px; "
         f"padding:8px 14px; font-size:0.8rem;'>"
         f"<span style='color:#16a34a; font-weight:700;'>⏱️ Agent time: {elapsed:.1f}s</span></div>"
-        f"<div style='background:#eff6ff; border:1px solid BFDBFE_1; border-radius:8px; "
+        f"<div style='background:#eff6ff; border:1px solid #BFDBFE; border-radius:8px; "
         f"padding:8px 14px; font-size:0.8rem;'>"
         f"<span style='color:#1d4ed8; font-weight:700;'>👤 Manual time: ~{saved_min} min</span></div>"
-        f"<div style='background:#fef9c3; border:1px solid FDE047_1; border-radius:8px; "
+        f"<div style='background:#fef9c3; border:1px solid #FDE047; border-radius:8px; "
         f"padding:8px 14px; font-size:0.8rem;'>"
         f"<span style='color:#854d0e; font-weight:700;'>📈 Saved: ~{saved_min} min per invoice</span></div>"
         f"</div>",
@@ -47,7 +47,7 @@ def render_decision_banner(r: dict):
     )
 
     st.markdown(
-        f"<div style='background:#f8fafc; border:1px solid E2E8F0_1; border-radius:9px; "
+        f"<div style='background:#f8fafc; border:1px solid #E2E8F0; border-radius:9px; "
         f"padding:12px 16px; margin-bottom:12px; font-size:0.85rem;'>"
         f"<b>Vendor:</b> {vendor} &nbsp;·&nbsp; <b>Invoice:</b> {inv_num} &nbsp;·&nbsp; "
         f"<b>Total:</b> {currency} {total_amt:,.2f} &nbsp;·&nbsp; <b>Due:</b> {due_date}"
@@ -67,13 +67,13 @@ def render_decision_banner(r: dict):
                 "</tr></thead><tbody>"
             )
             for i, item in enumerate(line_items):
-                bg_row = "F8FAFC_1" if i % 2 == 0 else "FFFFFF_1"
+                bg_row = "#F8FAFC" if i % 2 == 0 else "#FFFFFF"
                 rows_html += (
                     f"<tr style='background:{bg_row};'>"
-                    f"<td style='padding:7px 10px; border-bottom:1px solid F1F5F9_1;'>{item.get('description','')}</td>"
-                    f"<td style='padding:7px 10px; text-align:right; border-bottom:1px solid F1F5F9_1;'>{item.get('qty', 0)}</td>"
-                    f"<td style='padding:7px 10px; text-align:right; border-bottom:1px solid F1F5F9_1;'>{currency} {float(item.get('unit_price',0)):,.2f}</td>"
-                    f"<td style='padding:7px 10px; text-align:right; font-weight:600; border-bottom:1px solid F1F5F9_1;'>{currency} {float(item.get('total',0)):,.2f}</td>"
+                    f"<td style='padding:7px 10px; border-bottom:1px solid #F1F5F9;'>{item.get('description','')}</td>"
+                    f"<td style='padding:7px 10px; text-align:right; border-bottom:1px solid #F1F5F9;'>{item.get('qty', 0)}</td>"
+                    f"<td style='padding:7px 10px; text-align:right; border-bottom:1px solid #F1F5F9;'>{currency} {float(item.get('unit_price',0)):,.2f}</td>"
+                    f"<td style='padding:7px 10px; text-align:right; font-weight:600; border-bottom:1px solid #F1F5F9;'>{currency} {float(item.get('total',0)):,.2f}</td>"
                     f"</tr>"
                 )
             rows_html += "</tbody></table>"

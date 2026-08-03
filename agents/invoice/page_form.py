@@ -57,7 +57,7 @@ def render_invoice_form() -> dict:
         f"<strong style='color:#1d4ed8;'>{_money(grand_total, currency)}</strong></span>"
     )
     st.markdown(
-        f"<div style='text-align:right; font-size:0.88rem; color:#64748b; margin-top:8px;'>"
+        "<div style='text-align:right; font-size:0.88rem; color:#64748b; margin-top:8px;'>"
         + "  ·  ".join(parts) + "</div>",
         unsafe_allow_html=True,
     )

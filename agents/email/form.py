@@ -55,7 +55,7 @@ def render_email_form():
     your_role = st.text_input(
         "Your Role / Title (optional)",
         placeholder="e.g. Sales Manager, Freelance Designer, CEO",
-        help="Adds professional context so Claude can tailor the tone and sign-off.",
+        help="Adds professional context so the agent can tailor the tone and sign-off.",
         key="ea_your_role",
     )
 
@@ -75,7 +75,7 @@ def render_email_form():
     )
     st.markdown(
         f"<div style='font-size:0.82rem; color:#475569; margin-top:-8px; margin-bottom:8px; "
-        f"padding: 8px 12px; background:#f1f5f9; border-left:3px solid 1D4ED8_1; border-radius:4px;'>"
+        f"padding: 8px 12px; background:#f1f5f9; border-left:3px solid #1D4ED8; border-radius:4px;'>"
         f"{TONE_PROFILES[tone]['description']}"
         f"</div>",
         unsafe_allow_html=True,

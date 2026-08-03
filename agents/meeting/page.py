@@ -70,7 +70,7 @@ def meeting_page():
 
             if actions:
                 st.markdown(
-                    f"<div style='background:#f0fdf4; border:1px solid 86EFAC_1; border-radius:9px; "
+                    f"<div style='background:#f0fdf4; border:1px solid #86EFAC; border-radius:9px; "
                     f"padding:10px 16px; margin-bottom:12px; font-size:0.83rem; color:#15803d; font-weight:600;'>"
                     f"✓ {len(actions)} action item(s) extracted</div>",
                     unsafe_allow_html=True,
@@ -89,7 +89,7 @@ def meeting_page():
         else:
             st.markdown(
                 """
-                <div style="height:340px; background:#f8fafc; border:1px dashed CBD5E1_1;
+                <div style="height:340px; background:#f8fafc; border:1px dashed #CBD5E1;
                             border-radius:10px; display:flex; align-items:center;
                             justify-content:center; color:#94a3b8; font-size:0.9rem;">
                     Your meeting summary will appear here

@@ -1,4 +1,4 @@
-from agents.invoice.pdf_colors import DARK, BLUE, GRAY, LIGHT, BG, RED, SLATE, WHITE
+from agents.invoice.pdf_colors import DARK, BLUE, GRAY, BG, RED, SLATE
 
 
 def _pdf_header(pdf, d, W):

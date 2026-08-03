@@ -11,7 +11,7 @@ def render_agent_steps(steps: list[dict], title: str = "Agent reasoning trace") 
       seconds  — optional float; shown as "(0.8s)" once status is "done"
     """
     icon  = {"done": "✓", "active": "●", "pending": "○"}
-    color = {"done": "16A34A_1", "active": "1D4ED8_1", "pending": "94A3B8_1"}
+    color = {"done": "#16A34A", "active": "#1D4ED8", "pending": "#94A3B8"}
     total = len(steps)
 
     rows = []
@@ -47,8 +47,8 @@ def render_agent_steps(steps: list[dict], title: str = "Agent reasoning trace") 
         )
 
     st.markdown(
-        "<div style='background:linear-gradient(180deg,F8FAFC_1 0%,FFFFFF_1 100%); "
-        "border:1px solid E2E8F0_1; border-radius:11px; "
+        "<div style='background:linear-gradient(180deg,#F8FAFC 0%,#FFFFFF 100%); "
+        "border:1px solid #E2E8F0; border-radius:11px; "
         "padding:13px 18px; margin:8px 0 14px 0;'>"
         "<div style='display:flex; justify-content:space-between; "
         "align-items:center; margin-bottom:8px;'>"
@@ -58,7 +58,7 @@ def render_agent_steps(steps: list[dict], title: str = "Agent reasoning trace") 
         "letter-spacing:0.04em;'>MULTI-STEP AGENT</div>"
         "</div>"
         + "".join(rows) +
-        "<div style='border-top:1px solid F1F5F9_1; margin-top:10px; "
+        "<div style='border-top:1px solid #F1F5F9; margin-top:10px; "
         "padding-top:8px; font-size:0.7rem; color:#94a3b8; "
         "display:flex; justify-content:space-between;'>"
         "<span>Powered by Mistral 7B · open-source</span>"

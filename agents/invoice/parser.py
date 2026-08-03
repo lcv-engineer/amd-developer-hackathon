@@ -4,7 +4,7 @@ from core.parsing import extract_json
 
 def parse_items_from_text(text: str, currency: str) -> list[dict]:
     """
-    Ask Claude to extract line items from a plain-English description.
+    Ask the model to extract line items from a plain-English description.
     Returns [{description, qty, rate, total}] ready to drop into the form.
     """
     system = """You are a billing assistant. Extract invoice line items from the user's description.

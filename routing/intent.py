@@ -3,7 +3,7 @@ from core.parsing import extract_json
 from routing.system_prompt import ROUTING_SYSTEM_PROMPT
 
 
-# Maps tone hints Claude might return → our exact selectbox option strings
+# Maps tone hints the model might return → our exact selectbox option strings
 TONE_MAP = {
     "formal": "Formal", "friendly": "Friendly",
     "concise": "Concise", "empathetic": "Empathetic",
@@ -14,7 +14,7 @@ def route_request(user_input: str) -> dict:
     """
     Classify the user's free-text request and extract structured data.
 
-    Asks Claude for a single JSON object — no prose, no markdown.
+    Asks the model for a single JSON object — no prose, no markdown.
     Then validates and normalises every field before returning.
 
     Return shapes:

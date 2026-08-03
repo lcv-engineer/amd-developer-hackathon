@@ -80,7 +80,7 @@ def support_page():
                                    mime="text/plain", use_container_width=True)
         else:
             st.markdown(
-                "<div style='height:280px; background:#f8fafc; border:1px dashed CBD5E1_1; "
+                "<div style='height:280px; background:#f8fafc; border:1px dashed #CBD5E1; "
                 "border-radius:10px; display:flex; align-items:center; justify-content:center; "
                 "color:#94a3b8; font-size:0.9rem;'>Your support reply will appear here</div>",
                 unsafe_allow_html=True,

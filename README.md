@@ -97,7 +97,8 @@ amd-developer-hackathon/
 │                           # each: agent.py (steps + prompts) + page.py (UI)
 ├── core/
 │   ├── ai.py               # ask_ai() — dispatches to the selected provider
-│   ├── parsing.py          # extract_json() — shared LLM-output reader
+│   ├── agent_runner.py     # run_steps() — drives every agent's step trace
+│   ├── parsing.py          # extract_json() / first_line() — model-output readers
 │   ├── providers/          # hf.py (AMD vLLM / HF), openai.py (fallback)
 │   ├── components/         # sidebar, agent step tracker, badges
 │   └── styles/             # injected CSS

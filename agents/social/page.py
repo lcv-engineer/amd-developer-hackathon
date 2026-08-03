@@ -63,5 +63,5 @@ def social_page():
                         unsafe_allow_html=True,
                     )
                 with c2:
-                    st.download_button(f"⬇️ Download", data=content, file_name=fname,
+                    st.download_button("⬇️ Download", data=content, file_name=fname,
                                        mime="text/plain", use_container_width=True, key=f"dl_{key}")
