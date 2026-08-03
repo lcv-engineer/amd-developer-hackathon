@@ -1,5 +1,4 @@
-import json
-import re
+from core.parsing import extract_json
 
 
 def parse_email_output(raw: str) -> dict:
@@ -12,13 +11,7 @@ def parse_email_output(raw: str) -> dict:
     for i, line in enumerate(lines):
         stripped = line.strip()
         if stripped.startswith("ANALYSIS:"):
-            json_str = stripped[9:].strip()
-            m = re.search(r'\{[\s\S]*\}', json_str)
-            if m:
-                try:
-                    analysis = json.loads(m.group(0))
-                except json.JSONDecodeError:
-                    pass
+            analysis = extract_json(stripped[9:], {})
             scan_from = i + 1
             break
 

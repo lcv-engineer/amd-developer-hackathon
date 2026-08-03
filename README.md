@@ -86,16 +86,42 @@ Select the AI provider in the sidebar — **Open-source (Mistral 7B)** is the de
 ## Project layout
 
 ```
-AMD-Hackathon/
-├── app.py              # All agent logic and UI (single file)
+amd-developer-hackathon/
+├── app.py                  # Page config + nav dispatch
 ├── requirements.txt
-├── SETUP_GUIDE.md      # Step-by-step setup walkthrough
+├── agents/                 # One package per tool
+│   ├── apar/               #   AP/AR: 4-step agent, split across step_ab / step_cd
+│   ├── assistant/          #   Smart Assistant chat (routes to the other tools)
+│   ├── contract/  dashboard/  email/  invoice/
+│   └── jd/  meeting/  social/  support/
+│                           # each: agent.py (steps + prompts) + page.py (UI)
+├── core/
+│   ├── ai.py               # ask_ai() — dispatches to the selected provider
+│   ├── parsing.py          # extract_json() — shared LLM-output reader
+│   ├── providers/          # hf.py (AMD vLLM / HF), openai.py (fallback)
+│   ├── components/         # sidebar, agent step tracker, badges
+│   └── styles/             # injected CSS
+├── routing/                # Free-text → intent classification + form pre-fill
+├── tests/                  # Import smoke tests, parsing, provider routing
 ├── docs/
-│   ├── benchmark.txt   # Throughput numbers + reproduction script
-│   ├── rocm-smi-idle.png
-│   └── rocm-smi-under-load.png
+│   └── architecture.png
 └── README.md
 ```
+
+---
+
+## Tests
+
+```bash
+pip install pytest
+pytest
+```
+
+The suite is deliberately small and fast — no network, no API keys required. It
+covers the two things that break silently: every page module still importing
+(a renamed file only surfaces when a user clicks that nav item), and the
+provider toggle actually reaching the open-source path rather than the OpenAI
+fallback.
 
 ---
 

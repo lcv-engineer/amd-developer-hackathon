@@ -1,5 +1,5 @@
-from agents.apar.results_top import render_decision_banner
-from agents.apar.results_bottom import render_po_dup_email
+from agents.apar.result_top import render_decision_banner
+from agents.apar.result_bottom import render_po_dup_email
 
 
 def render_apar_results(r: dict):

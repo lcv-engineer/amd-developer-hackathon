@@ -1,6 +1,5 @@
-import json
-import re
 from core.ai import ask_ai
+from core.parsing import extract_json
 from routing.system_prompt import ROUTING_SYSTEM_PROMPT
 
 
@@ -26,16 +25,10 @@ def route_request(user_input: str) -> dict:
     raw = ask_ai(user_input, system=ROUTING_SYSTEM_PROMPT)
 
     # ── Extract JSON robustly ──────────────────────────────────────────────
-    # Use regex to find the first {...} block — handles preamble/postamble/
-    # code fences that Claude sometimes adds despite instructions.
-    match = re.search(r'\{[\s\S]*?\}(?=\s*$|\s*```)', raw)  # prefer last {...} before end
-    if not match:
-        match = re.search(r'\{[\s\S]*\}', raw)              # fallback: first {...} anywhere
-    clean = match.group(0) if match else raw.strip()
-
-    try:
-        data = json.loads(clean)
-    except json.JSONDecodeError:
+    # Handles the preamble/postamble/code fences the model sometimes adds
+    # despite instructions. Nothing parseable → treat the reply as prose.
+    data = extract_json(raw, {})
+    if not data:
         return {"intent": "general", "confidence": "low", "response": raw.strip()}
 
     # ── Validate and normalise per intent ────────────────────────────────

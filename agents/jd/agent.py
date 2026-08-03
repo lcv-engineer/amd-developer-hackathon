@@ -1,7 +1,7 @@
 import json
-import re
 import time
 from core.ai import ask_ai
+from core.parsing import extract_json
 from core.components.agent_steps import render_agent_steps
 
 
@@ -43,11 +43,7 @@ def run_jd_agent(role: str, team: str, context: str, step_slot) -> dict:
     )
     raw = ask_ai(f"Role: {role}\nTeam: {team}\nContext: {context}\nAnalysis: {meta}",
                  system=structure_system).strip()
-    match = re.search(r'\{[\s\S]*\}', raw)
-    try:
-        structure = json.loads(match.group(0)) if match else {}
-    except json.JSONDecodeError:
-        structure = {}
+    structure = extract_json(raw, {})
     steps[1].update(status="done", seconds=time.perf_counter() - t1,
                     detail=f"{len(structure.get('responsibilities', []))} responsibilities, "
                            f"{len(structure.get('requirements', []))} requirements drafted.")

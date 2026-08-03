@@ -1,7 +1,7 @@
 import json
-import re
 import time
 from core.ai import ask_ai
+from core.parsing import extract_json
 from core.components.agent_steps import render_agent_steps
 
 
@@ -42,11 +42,7 @@ def run_social_agent(topic: str, goal: str, step_slot) -> dict:
         "one specific CTA at the end"
     )
     raw = ask_ai(f"Topic: {topic}\nGoal: {goal}\nAnalysis: {meta}", system=draft_system).strip()
-    match = re.search(r'\{[\s\S]*\}', raw)
-    try:
-        drafts = json.loads(match.group(0)) if match else {}
-    except json.JSONDecodeError:
-        drafts = {}
+    drafts = extract_json(raw, {})
     steps[1].update(status="done", seconds=time.perf_counter() - t1,
                     detail="3 platform drafts ready — polishing now…")
     steps[2]["status"] = "active"
@@ -63,11 +59,8 @@ def run_social_agent(topic: str, goal: str, step_slot) -> dict:
         "keep the author's voice. Do not add generic phrases like 'Excited to share' or 'Thrilled to announce'."
     )
     raw2 = ask_ai(json.dumps(drafts), system=polish_system).strip()
-    match2 = re.search(r'\{[\s\S]*\}', raw2)
-    try:
-        polished = json.loads(match2.group(0)) if match2 else drafts
-    except json.JSONDecodeError:
-        polished = drafts
+    # Keep the unpolished drafts if the polish pass returns nothing usable.
+    polished = extract_json(raw2, {}) or drafts
     steps[2].update(status="done", seconds=time.perf_counter() - t2,
                     detail="All three posts ready.")
     with step_slot.container():

@@ -1,7 +1,7 @@
 import json
-import re
 import time
 from core.ai import ask_ai
+from core.parsing import extract_json
 from core.components.agent_steps import render_agent_steps
 
 
@@ -39,13 +39,7 @@ def run_contract_agent(text: str, step_slot) -> dict:
         "Return [] if no risks found."
     )
     raw_risks = ask_ai(text, system=risk_system).strip()
-    match = re.search(r'\[[\s\S]*\]', raw_risks)
-    try:
-        risks = json.loads(match.group(0)) if match else []
-        if not isinstance(risks, list):
-            risks = []
-    except json.JSONDecodeError:
-        risks = []
+    risks = extract_json(raw_risks, [])
     high_count = sum(1 for r in risks if isinstance(r, dict) and r.get("risk") == "high")
     steps[1].update(
         status="done", seconds=time.perf_counter() - t1,

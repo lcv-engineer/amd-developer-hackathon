@@ -10,6 +10,6 @@ def ask_ai(prompt: str, system: str = "") -> str:
 
     """
     
-    if st.session_state.get("provider", PROVIDERS[0] == PROVIDERS[1]):
+    if st.session_state.get("provider", PROVIDERS[0]) == PROVIDERS[1]:
         return ask_openai(prompt, system)
     return ask_hf(prompt, system)

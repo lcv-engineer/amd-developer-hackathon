@@ -1,7 +1,7 @@
 import json
-import re
 import time
 from core.ai import ask_ai
+from core.parsing import extract_json
 from core.components.agent_steps import render_agent_steps
 
 
@@ -17,11 +17,7 @@ def step_extract(invoice_text: str, steps: list, step_slot) -> dict:
         "Use empty string for missing text fields and 0.0 for missing numbers."
     )
     raw_extract = ask_ai(invoice_text, system=extract_system).strip()
-    match = re.search(r'\{[\s\S]*\}', raw_extract)
-    try:
-        invoice_data = json.loads(match.group(0)) if match else {}
-    except json.JSONDecodeError:
-        invoice_data = {}
+    invoice_data = extract_json(raw_extract, {})
 
     vendor      = invoice_data.get("vendor", "Unknown Vendor")
     inv_number  = invoice_data.get("invoice_number", "N/A")
@@ -58,11 +54,7 @@ def step_match_po(invoice_data: dict, po_text: str, steps: list, step_slot) -> d
             f"Purchase Order:\n{po_text}"
         )
         raw_po = ask_ai(po_prompt, system=po_system).strip()
-        match_obj = re.search(r'\{[\s\S]*\}', raw_po)
-        try:
-            po_result = json.loads(match_obj.group(0)) if match_obj else {}
-        except json.JSONDecodeError:
-            po_result = {}
+        po_result = extract_json(raw_po, {})
         match_status = po_result.get("match_status", "match")
         mismatches   = po_result.get("mismatches", [])
         po_summary   = po_result.get("summary", "PO comparison complete.")

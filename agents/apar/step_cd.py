@@ -1,7 +1,6 @@
-import json
-import re
 import time
 from core.ai import ask_ai
+from core.parsing import extract_json
 from core.components.agent_steps import render_agent_steps
 
 
@@ -27,11 +26,7 @@ def step_detect_dup(invoice_data: dict, history_text: str, steps: list, step_slo
             f"Payment history:\n{history_text}"
         )
         raw_dup = ask_ai(dup_prompt, system=dup_system).strip()
-        dup_obj = re.search(r'\{[\s\S]*\}', raw_dup)
-        try:
-            dup_result = json.loads(dup_obj.group(0)) if dup_obj else {}
-        except json.JSONDecodeError:
-            dup_result = {}
+        dup_result = extract_json(raw_dup, {})
         dup_risk    = dup_result.get("duplicate_risk", "none")
         dup_reason  = dup_result.get("reason", "No duplicate found.")
         dup_matched = dup_result.get("matched_entry", "")

@@ -1,6 +1,5 @@
-import json
-import re
 from core.ai import ask_ai
+from core.parsing import extract_json
 
 
 def parse_items_from_text(text: str, currency: str) -> list[dict]:
@@ -23,17 +22,8 @@ Rules:
 
     raw = ask_ai(f"Currency hint: {currency}\n\n{text}", system=system)
 
-    match = re.search(r'\[[\s\S]*\]', raw)
-    if not match:
-        return []
-
-    try:
-        raw_items = json.loads(match.group(0))
-    except json.JSONDecodeError:
-        return []
-
     clean = []
-    for item in raw_items if isinstance(raw_items, list) else []:
+    for item in extract_json(raw, []):
         if not isinstance(item, dict):
             continue
         desc = str(item.get("description", "")).strip()

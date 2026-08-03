@@ -1,7 +1,7 @@
 import json
-import re
 import time
 from core.ai import ask_ai
+from core.parsing import extract_json
 from core.components.agent_steps import render_agent_steps
 
 
@@ -40,13 +40,7 @@ def run_meeting_agent(raw_notes: str, step_slot) -> dict:
         "If no actions are mentioned, return []."
     )
     raw_actions = ask_ai(raw_notes, system=action_system).strip()
-    match = re.search(r'\[[\s\S]*\]', raw_actions)
-    try:
-        actions = json.loads(match.group(0)) if match else []
-        if not isinstance(actions, list):
-            actions = []
-    except json.JSONDecodeError:
-        actions = []
+    actions = extract_json(raw_actions, [])
     steps[1].update(
         status="done", seconds=time.perf_counter() - t1,
         detail=f"{len(actions)} action item(s) identified.",
